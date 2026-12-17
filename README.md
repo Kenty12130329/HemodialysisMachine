@@ -1,73 +1,93 @@
 # Hemodialysis Machine (ABZ 2016 Case Study) in VDM++
 
+English　Japanese
+
 ## Overview
-This repository contains a **VDM++** formal specification and model for the **Hemodialysis Machine** case study presented at the **ABZ 2016** conference (5th International Conference on Abstract State Machines, Alloy, B, TLA, VDM, and Z).
+This repository contains the **VDM++** formal specification (`HemodialysisMachine.vdmpp`) for the **Hemodialysis Machine** case study presented at the **ABZ 2016** conference.
 
-A hemodialysis machine is a safety-critical medical device where software defects can directly endanger a patient's life. This model uses VDM++ to formally specify and verify the functional and safety requirements of its control software.
+A hemodialysis machine is a safety-critical medical device where software defects can directly endanger a patient's life. This model formally specifies the control software's normal-case behavior, physiological and safety constraints, and fail-safe interlocks using VDM++.
 
-## Modeling Approach (VDM++)
-The system is modeled using the object-oriented formal specification language **VDM++** (Vienna Development Method++). Key VDM++ features utilized include:
-* **Object-Oriented Architecture:** Physical and logical components of the machine are represented as classes.
-* **Invariants & Contracts:** System safety conditions are enforced using class invariants, preconditions (`pre`), and postconditions (`post`).
-* **State & Phase Transitions:** The treatment lifecycle and control logic are modeled through explicit state variables and operations.
+## Model Scale & Features
+* **Record Types (5):** `TreatmentParams`, `SensorReading`, `ActuatorState`, `PatientProfile`, `AlarmRecord`
+* **Instance Variables (14):** Treatment phase, preparation flags, therapy parameters, sensor readings, actuator states, registered patient profiles, active alarms, and progress counters
+* **Safety Invariants (7):** Class invariants (`inv`) corresponding to ABZ 2016 software safety requirements (`R1–R36`), plus a phase domain constraint (`phase <= 9`)
+* **Public Operations (18):** Covering Preparation, Initiation/Therapy, Safety/Alarm Handling, and Ending/Reinfusion phases
+* **Arithmetic Guards:** Multi-variable preconditions enforcing safe ranges for dialysate temperature (`330–400` in 0.1°C), blood flow (`100–500` mL/min), ultrafiltration volume (`100–4000` mL) and rate (`100–2000` mL/h), bicarbonate (`25–40` mmol/L), therapy time (`60–360` min), arterial/venous pressure, priming volume (`500–1500` mL), and reinfusion volume (`200–400` mL)
 
-## System Components
-The specification covers the top-level architecture and control of the following primary components:
-* **Extracorporeal Blood Circuit (EBC):** Controls the roller pump, tubing, and drip chamber to circulate blood to and from the dialyzer.
-* **Safety Air Detector (SAD):** Monitors the return bloodline for air bubbles or the absence of blood before returning blood to the patient.
-* **Dialyzer:** Removes waste products and regulates water-soluble substance concentrations in the blood via a semipermeable membrane.
-* **Dialysate Supply & Bypass:** Monitors the conductivity and temperature of the dialysate fluid (DF) and diverts it to the drain if it falls outside safe operating ranges.
-* **User Interface (UI):** Handles interaction between the machine and the operator.
+## State Machine (Phases `0`–`9`)
+| Phase | Name | Description |
+| :--- | :--- | :--- |
+| `0` | `POWER_OFF` | Machine is powered off |
+| `1` | `SELF_TEST` | Waiting for automated self-test |
+| `2` | `CONCENTRATE_PREP` | Waiting for dialysate concentrate connection |
+| `3` | `TUBING_RINSING` | Waiting for blood tubing attachment and priming |
+| `4` | `PARAMS_CONFIG` | Waiting for patient selection and treatment configuration |
+| `5` | `PATIENT_CONNECTED` | Patient arterial/venous lines connected; ready to start |
+| `6` | `INITIATION_ACTIVE` | Dialysis therapy in progress |
+| `7` | `SAFE_STOP_ALARM` | Fail-safe stop triggered by an active alarm |
+| `8` | `REINFUSION` | Blood reinfusion phase |
+| `9` | `COMPLETED` | Treatment completed and patient disconnected |
 
-## Treatment Phases
-Starting from `STANDBY`, the dialysis process is structured into three main phases:
-1. **Preparation (`PREPARATION`):** Performing automated control function tests, connecting dialysate supplies, and setting rinsing parameters.
-2. **Initiation (`INITIATION`):** Connecting the patient's arterial and venous lines, controlling the blood pump, monitoring blood pressure, and detecting faults.
-3. **Ending (`ENDING`):** Concluding the therapy, returning blood, and disconnecting the patient.
+## Safety Invariants (`inv`)
+1. **INV-1 (Preparation Interlock / R1–R4):** The blood pump cannot run unless self-test, concentrate prep, tubing rinsing, and patient connection are all completed.
+2. **INV-2 (Air Detection / SAD R20–R22):** If air is detected, the blood pump must stop and the venous clamp must close.
+3. **INV-3 (Blood Leak Detection / BLD R23–R25):** If a blood leak is detected, the UF pump must stop and dialysate bypass must be active.
+4. **INV-4 (Temperature Safety / R18–R19):** If the dialysate temperature is outside `33.0–40.0°C` (`330..400`), dialysate bypass must be active.
+5. **INV-5 (Heparin Contraindication / R28–R30):** The heparin pump cannot run if heparin is contraindicated for the selected patient.
+6. **INV-6 (UF Volume Limit / R33–R36):** Accumulated UF volume must not exceed either the prescribed target or the patient's individual maximum limit.
+7. **INV-7 (Critical Alarm Interlock):** If any critical alarm (`severity = 2`) is active, both the blood pump and UF pump must be stopped.
 
-## Key Safety Requirements
-The model focuses on verifying strict safety (`S-x`) and functional (`R-x`) requirements, including:
-* **Patient Connection Safety:** The patient must not be connected outside the initiation phase, and arterial/venous connectors must be handled simultaneously (`S-1`, `S-5`).
-* **Self-Test Verification:** Automated control function tests must succeed before transitioning to the initiation phase.
-* **Blood Flow & Pressure Control:** The requested blood flow rate (BF) must be lowered if the arterial pressure (AP) drops below the safe threshold (`S-8`).
-* **Connection Timeout:** A 310-second timeout is enforced from the initial start of the blood pump during patient connection (`R-16`).
+## Public Operations (18)
+* **Phase 1 – Preparation:** `PowerOn`, `RunSelfTest`, `ConnectConcentrate`, `RinseAndPrime`, `SelectPatient`, `ConfigureTreatment`
+* **Phase 2 – Initiation & Therapy:** `ConnectPatient`, `StartTherapy`, `StepTreatment`, `AdjustBloodFlow`
+* **Phase 3 – Safety & Alarm Handling:** `TriggerAirAlarm`, `TriggerBloodLeakAlarm`, `TriggerTempAlarm`, `TriggerPressureAlarm`, `AcknowledgeAndClearAlarm`, `ResumeTherapy`
+* **Phase 4 – Ending & Reinfusion:** `StartReinfusion`, `CompleteTreatment`
 
 ## Reference
-* **ABZ 2016 Case Study:** Mashkoor, A. (2016). *The Hemodialysis Machine Case Study.* In Proceedings of ABZ 2016.
+* Atif Mashkoor, *"The Hemodialysis Machine Case Study"*, Proceedings of ABZ 2016, LNCS 9675, Springer, pp. 329–343 (2016).
 
-# 血液透析装置（ABZ 2016 ケーススタディ）VDM++モデル
+# 血液透析装置制御システム（ABZ 2016 ケーススタディ）VDM++モデル
 
 ## 概要
-このリポジトリには、形式手法の国際会議 **ABZ 2016**（5th International Conference on Abstract State Machines, Alloy, B, TLA, VDM, and Z）で提示された**血液透析装置（Hemodialysis Machine）ケーススタディ**の **VDM++** による形式仕様およびモデルが含まれています。
+このリポジトリには、形式手法の国際会議 **ABZ 2016** で提示された**血液透析装置（Hemodialysis Machine）ケーススタディ**の **VDM++** 形式仕様（`HemodialysisMachine.vdmpp`、正常系）が含まれています。
 
-血液透析装置は、ソフトウェアの不具合が患者の生命に直結するセーフティクリティカルな医療機器です。本モデルでは、VDM++を用いて制御ソフトウェアの機能要件および安全要件を厳密に形式化・検証しています。
+血液透析装置は、ソフトウェアの不具合が患者の生命に直結するセーフティクリティカルな医療機器です。本モデルでは、VDM++を用いて制御ソフトウェアの正常系動作、生理学的・物理的な安全制約、およびフェイルセーフなインターロックを厳密に形式化しています。
 
-## モデリング手法（VDM++）
-本システムは、オブジェクト指向形式仕様記述言語 **VDM++**（Vienna Development Method++）を用いてモデル化しています。主に以下の機能を活用しています。
-* **オブジェクト指向アーキテクチャ：** 装置の物理的・論理的コンポーネントをクラスとして表現しています。
-* **不変条件と契約（Contracts）：** クラス不変条件（`inv`）、事前条件（`pre`）、事後条件（`post`）を用いてシステムの安全条件を強制しています。
-* **状態とフェーズ遷移：** 治療のライフサイクルと制御ロジックを、明示的な状態変数と操作（Operation）によってモデル化しています。
+## モデル規模・特徴
+* **レコード型（5種）：** `TreatmentParams`, `SensorReading`, `ActuatorState`, `PatientProfile`, `AlarmRecord`
+* **状態変数（14個）：** 動作フェーズ、準備フラグ、治療パラメータ、センサ計測値、アクチュエータ状態、患者プロファイル集合、発生中アラーム集合、進捗カウンタ 等
+* **安全不変条件（7個）：** ABZ 2016 ソフトウェア安全要件（`R1–R36`）に対応するクラス不変条件（`inv`）とフェーズ定義域制約（`phase <= 9`）
+* **公開操作（18個）：** 準備 / 開始・治療 / 安全監視・アラーム / 終了・返血の4フェーズ群
+* **算術ガード：** 透析液温度（`330..400`, 0.1℃単位）、血流速度（`100..500` mL/min）、限外濾過量（`100..4000` mL）、UF速度（`100..2000` mL/h）、重炭酸塩濃度（`25..40` mmol/L）、治療時間（`60..360` 分）、動静脈圧、プライミング量（`500..1500` mL）、返血量（`200..400` mL）の複合制約
 
-## システムコンポーネント
-本仕様は、主に以下の主要コンポーネントのトップレベルアーキテクチャおよび制御を対象としています。
-* **体外循環回路（EBC: Extracorporeal Blood Circuit）：** ローラーポンプ、チューブ、ドリップチャンバーを制御し、ダイアライザーとの間で血液を循環させます。
-* **安全気泡検知器（SAD: Safety Air Detector）：** 患者の体内に血液を戻す前に、返血回路内の気泡や血液の有無を監視します。
-* **ダイアライザー（Dialyzer）：** 半透膜を用いて血液中の老廃物を除去し、水溶性物質の濃度を調整します。
-* **透析液供給とバイパス機能（Dialysate Supply & Bypass）：** 透析液（DF）の導電率と温度を監視し、安全範囲から外れた場合は廃液側へ逃がします。
-* **ユーザーインターフェース（UI）：** 装置と操作者（医療従事者）間のインタラクションを扱います。
+## 動作フェーズ（`0`〜`9`）
+| フェーズ | 名称 | 説明 |
+| :--- | :--- | :--- |
+| `0` | `POWER_OFF` | 電源オフ |
+| `1` | `SELF_TEST` | 自己診断待ち |
+| `2` | `CONCENTRATE_PREP` | 透析原液接続待ち |
+| `3` | `TUBING_RINSING` | 回路装着・プライミング待ち |
+| `4` | `PARAMS_CONFIG` | 患者選択・治療パラメータ設定待ち |
+| `5` | `PATIENT_CONNECTED` | 患者ライン接続完了・治療開始待ち |
+| `6` | `INITIATION_ACTIVE` | 透析治療実行中 |
+| `7` | `SAFE_STOP_ALARM` | アラームによる安全停止中 |
+| `8` | `REINFUSION` | 返血フェーズ |
+| `9` | `COMPLETED` | 治療終了・抜針完了 |
 
-## 治療フェーズ
-待機状態（`STANDBY`）から始まり、透析プロセスは以下の3つの主要フェーズで構成されています。
-1. **準備（`PREPARATION`）：** 制御機能の自動テスト実行、透析液の接続、リンス（洗浄）パラメータの設定を行います。
-2. **開始・治療（`INITIATION`）：** 患者の動脈側・静脈側ラインの接続、血液ポンプの制御、血圧監視、異常検知を行います。
-3. **終了（`ENDING`）：** 治療の終了、血液の回収、および患者の切り離しを行います。
+## 安全不変条件（`inv`）
+1. **INV-1（準備未完了での血液ポンプ稼働禁止 / R1–R4）：** 自己診断・原液接続・プライミング・患者接続がすべて完了していない限り、血液ポンプは稼働できない。
+2. **INV-2（気泡検知時の即時安全停止 / SAD R20–R22）：** 気泡検知時は血液ポンプを停止し、静脈側安全クランプを閉鎖する。
+3. **INV-3（漏血検知時のUF停止・バイパス強制 / BLD R23–R25）：** 漏血検知時はUFポンプを停止し、透析液バイパスを有効にする。
+4. **INV-4（透析液温度異常時のバイパス強制 / R18–R19）：** 透析液温度が安全域（`330..400`）外の場合は透析液バイパスを有効にする。
+5. **INV-5（ヘパリン禁忌患者への投与禁止 / R28–R30）：** ヘパリン禁忌の患者に対してはヘパリンポンプを稼働できない。
+6. **INV-6（累積除水量の上限保護 / R33–R36）：** 累積除水量は、目標除水量および当該患者の最大除水量上限を超えない。
+7. **INV-7（重大アラーム発生中の全治療ポンプ停止保証）：** 重大アラーム（`severity = 2`）発生中は、血液ポンプおよびUFポンプをともに停止する。
 
-## 主な安全要件
-本モデルでは、以下のような厳格な安全要件（`S-x`）および機能要件（`R-x`）の検証に焦点を当てています。
-* **患者接続の安全性：** 開始フェーズ以外では患者を装置に接続できないこと、また動脈側と静脈側のコネクタを同時に接続すること（`S-1`, `S-5`）。
-* **セルフテストの検証：** 開始フェーズへ移行する前に、制御機能の自動テストが必ず成功していること。
-* **血流と圧力の制御：** 動脈圧（AP）が安全なしきい値を下回った場合、要求される血流量（BF）を下げること（`S-8`）。
-* **接続タイムアウト：** 患者接続中、最初の血液ポンプ起動から310秒のタイムアウトを適用すること（`R-16`）。
+## 公開操作（18個）
+* **Phase 1（準備）：** `PowerOn`, `RunSelfTest`, `ConnectConcentrate`, `RinseAndPrime`, `SelectPatient`, `ConfigureTreatment`
+* **Phase 2（接続・治療）：** `ConnectPatient`, `StartTherapy`, `StepTreatment`, `AdjustBloodFlow`
+* **Phase 3（安全監視・アラーム）：** `TriggerAirAlarm`, `TriggerBloodLeakAlarm`, `TriggerTempAlarm`, `TriggerPressureAlarm`, `AcknowledgeAndClearAlarm`, `ResumeTherapy`
+* **Phase 4（終了・返血）：** `StartReinfusion`, `CompleteTreatment`
 
-## 参考文献
-* **ABZ 2016 Case Study:** Mashkoor, A. (2016). *The Hemodialysis Machine Case Study.* In Proceedings of ABZ 2016.
+## 出典・参考文献
+* Atif Mashkoor, *"The Hemodialysis Machine Case Study"*, Proceedings of ABZ 2016, LNCS 9675, Springer, pp. 329–343 (2016).
