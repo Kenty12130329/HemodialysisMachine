@@ -1,0 +1,389 @@
+<mxfile host="app.diagrams.net" agent="Gemini" scale="1" border="0">
+  <diagram id="epnat-hemodialysis-linear-standard" name="EPNAT_Standard_Linear">
+    <mxGraphModel dx="2049" dy="1126" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2500" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontColor=#0F172A;" value="&lt;b&gt;血液透析装置 EPNAT&amp;nbsp;&lt;/b&gt;&lt;b&gt;モデル&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 12px; color: rgb(51, 65, 85);&quot;&gt;ABZ 2016 Case Study: 制御プレース 10 (P0..P9) ・ データプレース 2 (D1, D2) ・ トランジション 18 (T1..T18) ・ 安全不変条件 7 (INV-1..INV-7)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="1400" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="ph1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#CBD5E1;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#1E293B;" value="準備フェーズ (P0 → P5)" vertex="1">
+          <mxGeometry height="680" width="1180" x="40" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="ph2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#CBD5E1;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#1E293B;" value="接続・透析治療フェーズ (P5 → P6)" vertex="1">
+          <mxGeometry height="680" width="535" x="1235" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="ph3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#CBD5E1;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#1E293B;" value="安全監視・アラーム制御 (P6 ⇄ P7 → P8)" vertex="1">
+          <mxGeometry height="680" width="340" x="1785" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="ph4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#CBD5E1;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontSize=13;fontStyle=1;fontColor=#1E293B;" value="終了・返血フェーズ (P8 → P9)" vertex="1">
+          <mxGeometry height="680" width="320" x="2140" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_P0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#0F172A;align=center" value="&lt;b&gt;P0：電源オフ&lt;/b&gt;&lt;br&gt;POWER_OFF" vertex="1">
+          <mxGeometry height="48" width="190" x="8" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_P1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#0F172A;align=center" value="&lt;b&gt;P1：自己診断待ち&lt;/b&gt;&lt;br&gt;SELF_TEST" vertex="1">
+          <mxGeometry height="48" width="190" x="238" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="46" width="46" x="540" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_P2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#0F172A;align=center" value="&lt;b&gt;P2：透析原液準備&lt;/b&gt;&lt;br&gt;CONCENTRATE_PREP" vertex="1">
+          <mxGeometry height="48" width="190" x="468" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="P3" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="46" width="46" x="770" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_P3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#0F172A;align=center" value="&lt;b&gt;P3：回路洗浄待ち&lt;/b&gt;&lt;br&gt;TUBING_RINSING" vertex="1">
+          <mxGeometry height="48" width="190" x="698" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="P4" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="46" width="46" x="1010" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_P4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#0F172A;align=center" value="&lt;b&gt;P4：処方設定&lt;/b&gt;&lt;br&gt;PARAMS_CONFIG" vertex="1">
+          <mxGeometry height="48" width="190" x="938" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="P5" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="46" width="46" x="1290" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_P5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#0F172A;align=center" value="&lt;b&gt;P5：患者接続完了&lt;/b&gt;&lt;br&gt;PATIENT_CONNECTED" vertex="1">
+          <mxGeometry height="48" width="190" x="1218" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="P6" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="46" width="46" x="1550" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_P6" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#0F172A;align=center" value="&lt;b&gt;P6：透析治療中&lt;/b&gt;&lt;br&gt;INITIATION_ACTIVE" vertex="1">
+          <mxGeometry height="48" width="190" x="1555" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="P8" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="46" width="46" x="2170" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_P8" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#0F172A;align=center" value="&lt;b&gt;P8：返血中&lt;/b&gt;&lt;br&gt;REINFUSION" vertex="1">
+          <mxGeometry height="48" width="190" x="2098" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="P9" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="46" width="46" x="2390" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_P9" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#0F172A;align=center" value="&lt;b&gt;P9：治療完了&lt;/b&gt;&lt;br&gt;COMPLETED" vertex="1">
+          <mxGeometry height="48" width="190" x="2318" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=bottom;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T1&lt;/b&gt;: 電源投入&lt;br&gt;(PowerOn)" vertex="1">
+          <mxGeometry height="42" width="120" x="157" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="T2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="440" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=bottom;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T2&lt;/b&gt;: 自己診断実行&lt;br&gt;(RunSelfTest)" vertex="1">
+          <mxGeometry height="42" width="120" x="387" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="T3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="670" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=bottom;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T3&lt;/b&gt;: 透析原液接続&lt;br&gt;(ConnectConcentrate)" vertex="1">
+          <mxGeometry height="42" width="135" x="610" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="T4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="900" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=bottom;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T4&lt;/b&gt;: 洗浄・プライミング&lt;div&gt;(RinseAndPrime)&lt;br&gt;[500..1500mL]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="120" x="847" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="T7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="1165" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T7" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=bottom;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T7&lt;/b&gt;: 患者ライン接続&lt;br&gt;(ConnectPatient)&lt;br&gt;[処方済 ∧ クランプ閉・バイパス開]" vertex="1">
+          <mxGeometry height="52" width="175" x="1085" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="T8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="1435" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T8" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=bottom;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T8&lt;/b&gt;: 治療開始&lt;br&gt;(StartTherapy)&lt;br&gt;[alarms={} ∧ センサ正常 ∧ ヘパリン可否]" vertex="1">
+          <mxGeometry height="52" width="200" x="1342" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="T17a" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="1970" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T17a" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=bottom;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T17a&lt;/b&gt;: 返血移行&lt;div&gt;(StartReinfusion)&lt;br&gt;[alarms={}]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="120" x="1917" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="T18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="2295" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T18" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=bottom;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T18&lt;/b&gt;: 返血完了・抜針&lt;div&gt;(CompleteTreatment)&lt;br&gt;[200..400mL]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="120" x="2242" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="D1" parent="1" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="48" width="48" x="914" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_D1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;align=center" value="&lt;b&gt;D1：登録患者集合&lt;/b&gt;&lt;br&gt;REGISTERED_PATIENTS" vertex="1">
+          <mxGeometry height="42" width="200" x="838" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="T5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="1075" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T5&lt;/b&gt;: 患者選択 (SelectPatient)&lt;br&gt;[pid ∈ D1]" vertex="1">
+          <mxGeometry height="44" width="155" x="1096" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="T6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="1075" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T6" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T6&lt;/b&gt;: 処方設定 (ConfigureTreatment)&lt;br&gt;[各値∈安全域 ∧ uf_vol*60 ≤ uf_r*t_time]" vertex="1">
+          <mxGeometry height="44" width="230" x="1096" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="T9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="1500" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T9" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T9&lt;/b&gt;: 治療ステップ進行&lt;br&gt;(StepTreatment)&lt;br&gt;[累積時間/除水上限]" vertex="1">
+          <mxGeometry height="54" width="128" x="1365" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="T10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="1625" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T10" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T10&lt;/b&gt;: 血流速度調整&lt;br&gt;(AdjustBloodFlow)&lt;br&gt;[100..患者上限]" vertex="1">
+          <mxGeometry height="54" width="125" x="1646" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="T11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="42" width="14" x="1730" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T11" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T11&lt;/b&gt;: 気泡アラーム (SAD)&lt;div&gt;(TriggerAirAlarm)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="168" x="1555" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="T12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="42" width="14" x="1730" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T12" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T12&lt;/b&gt;: 漏血アラーム (BLD)&lt;div&gt;(TriggerBloodLeakAlarm)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="168" x="1550" y="526" as="geometry" />
+        </mxCell>
+        <mxCell id="T13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="42" width="14" x="1730" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T13" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T13&lt;/b&gt;: 温度異常&lt;div&gt;(TriggerTempAlarm)&amp;nbsp;&lt;div&gt;[t&amp;lt;330|t&amp;gt;400]&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="168" x="1555" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="T14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="42" width="14" x="1730" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T14" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T14&lt;/b&gt;: 動静脈圧異常&amp;nbsp;&lt;div&gt;(TriggerPressureAlarm)&lt;/div&gt;&lt;div&gt;[圧範囲外]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="168" x="1555" y="672" as="geometry" />
+        </mxCell>
+        <mxCell id="P7" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="50" width="50" x="1900" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_P7" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=bottom;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#0F172A;align=center" value="&lt;b&gt;P7：アラーム安全停止&lt;/b&gt;&lt;br&gt;SAFE_STOP_ALARM" vertex="1">
+          <mxGeometry height="42" width="190" x="1830" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="T15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="48" width="14" x="1918" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T15" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T15&lt;/b&gt;: アラーム確認・解消&lt;br&gt;(AcknowledgeAndClearAlarm)&lt;br&gt;[code ∈ D2]" vertex="1">
+          <mxGeometry height="48" width="160" x="1755" y="672" as="geometry" />
+        </mxCell>
+        <mxCell id="D2" parent="1" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="48" width="48" x="2045" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_D2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;align=center" value="&lt;b&gt;D2：発生中アラーム集合&lt;/b&gt;&lt;br&gt;ACTIVE_ALARMS" vertex="1">
+          <mxGeometry height="42" width="200" x="1969" y="719" as="geometry" />
+        </mxCell>
+        <mxCell id="T16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="48" width="14" x="1840" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T16" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T16&lt;/b&gt;: 治療再開&lt;br&gt;(ResumeTherapy)&lt;br&gt;[alarms={} ∧ センサ正常]" vertex="1">
+          <mxGeometry height="50" width="160" x="1779" y="348" as="geometry" />
+        </mxCell>
+        <mxCell id="T17b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="48" width="14" x="2055" y="526" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_T17b" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;T17b&lt;/b&gt;: 返血移行(停止から)&lt;br&gt;(StartReinfusion) [alarms={}]" vertex="1">
+          <mxGeometry height="44" width="145" x="1995" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_3" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="T2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356" y="323.0000000000001" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_main_4" edge="1" parent="1" source="T2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="P2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_5" edge="1" parent="1" source="P2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="T3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_6" edge="1" parent="1" source="T3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="P3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_7" edge="1" parent="1" source="P3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="T4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_8" edge="1" parent="1" source="T4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="P4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_9" edge="1" parent="1" source="P4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="T7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_10" edge="1" parent="1" source="T7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="P5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_11" edge="1" parent="1" source="P5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="T8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_12" edge="1" parent="1" source="T8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="P6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_13" edge="1" parent="1" source="P6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="T17a" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_14" edge="1" parent="1" source="T17a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="P8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_15" edge="1" parent="1" source="P8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="T18" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_16" edge="1" parent="1" source="T18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="P9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d1_t5" edge="1" parent="1" source="D1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.3;dashed=1;endArrow=block;endFill=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="T5" value="read">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p4_t5" edge="1" parent="1" source="P4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=classic;startFill=1;curved=0;" target="T5" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1025" y="149" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p4_t6" edge="1" parent="1" source="P4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;startArrow=classic;startFill=1;" target="T6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1041" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p6_t9" edge="1" parent="1" source="P6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=classic;startFill=1;curved=0;" target="T9" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1565" y="172" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p6_t10" edge="1" parent="1" source="P6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=classic;startFill=1;curved=0;" target="T10" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1581" y="172" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p6_T11" edge="1" parent="1" source="P6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;" target="T11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1573" y="456" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_T11_p7" edge="1" parent="1" source="T11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;" target="P7" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1815" y="456" />
+              <mxPoint x="1815" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_T11_d2" edge="1" parent="1" source="T11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.3;dashed=1;endArrow=block;endFill=1;curved=0;" target="D2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1737" y="720" />
+              <mxPoint x="2069" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p6_T12" edge="1" parent="1" source="P6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;" target="T12" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1573" y="526" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_T12_p7" edge="1" parent="1" source="T12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;" target="P7" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1815" y="526" />
+              <mxPoint x="1815" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p6_T13" edge="1" parent="1" source="P6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;" target="T13" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1573" y="596" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_T13_p7" edge="1" parent="1" source="T13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;" target="P7" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1815" y="596" />
+              <mxPoint x="1815" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p6_T14" edge="1" parent="1" source="P6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;" target="T14" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1573" y="666" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_T14_p7" edge="1" parent="1" source="T14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;" target="P7" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1815" y="666" />
+              <mxPoint x="1815" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p7_t15" edge="1" parent="1" source="P7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;startArrow=classic;startFill=1;" target="T15" value="">
+          <mxGeometry relative="1" x="0.0929" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d2_t15" edge="1" parent="1" source="D2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.3;dashed=1;endArrow=block;endFill=1;" target="T15" value="consume">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p7_t16" edge="1" parent="1" source="P7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;" target="T16" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1925" y="419" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_t16_p6" edge="1" parent="1" source="T16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;" target="P6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1589" y="419" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p7_t17b" edge="1" parent="1" source="P7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;" target="T17b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t17b_p8" edge="1" parent="1" source="T17b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endFill=1;curved=0;" target="P8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=left;verticalAlign=middle;spacingLeft=14;fontSize=11;" value="&lt;b&gt;不変条件 (Invariants)：&lt;/b&gt;&lt;font style=&quot;font-size: 11px; color: rgb(30, 41, 59);&quot;&gt;&lt;b&gt;INV-1&lt;/b&gt;: 準備未完了での血液ポンプ稼働禁止 &amp;nbsp;|&amp;nbsp; &lt;b&gt;INV-2&lt;/b&gt;: 気泡検知時ポンプ停止＆静脈クランプ閉 &amp;nbsp;|&amp;nbsp; &lt;b&gt;INV-3&lt;/b&gt;: 漏血検知時UF停止＆バイパス有効 &amp;nbsp;|&amp;nbsp; &lt;b&gt;INV-4&lt;/b&gt;: 温度異常時(330..400外)バイパス有効 &amp;nbsp;|&amp;nbsp; &lt;b&gt;INV-5&lt;/b&gt;: ヘパリン禁忌患者への投与禁止 &amp;nbsp;|&amp;nbsp; &lt;b&gt;INV-6&lt;/b&gt;: 累積除水量 ≤ 目標・患者上限 &amp;nbsp;|&amp;nbsp; &lt;b&gt;INV-7&lt;/b&gt;: 重大アラーム時全ポンプ停止&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="2420" x="40" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="kCkJeaimVQ-IrQsJVLfD-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="46" width="46" x="84" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="kCkJeaimVQ-IrQsJVLfD-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="46" width="46" x="314" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="kCkJeaimVQ-IrQsJVLfD-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="14" x="214" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="kCkJeaimVQ-IrQsJVLfD-12" edge="1" parent="1" source="kCkJeaimVQ-IrQsJVLfD-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="kCkJeaimVQ-IrQsJVLfD-10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kCkJeaimVQ-IrQsJVLfD-13" edge="1" parent="1" source="kCkJeaimVQ-IrQsJVLfD-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;" target="kCkJeaimVQ-IrQsJVLfD-9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
